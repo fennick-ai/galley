@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galley — the art of breaking lines</title>
+<meta name="description" content="Break a paragraph into justified lines by hand, then see how Knuth and Plass's algorithm does it. Hyphens, rivers, badness and demerits, all playable.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="logo">GALLEY</div><nav id="tabs"></nav><nav id="lv"></nav><button id="aboutb" title="about">?</button><button id="mute" title="sound">♪</button></header>
+<main id="main"></main>
+<div id="about" class="ov" hidden><div class="card"><h2>About this</h2>
+<p>Justified text looks effortless and isn’t. Every line must reach the margin exactly, so the spaces stretch or shrink, and the only freedom is <i>where each line ends</i>. A greedy typesetter fills each line as far as it will go, then never looks back. That fails, because a bad break early on forces ugly ones later.</p>
+<p>In 1981 Donald Knuth and Michael Plass published an algorithm that considers every legal way to break a paragraph at once, using dynamic programming over boxes (letters), glue (springs that stretch and shrink) and penalties (hyphens). Each line costs <b>badness</b> = 100·|r|³, where r is how far its glue is stretched, and the paragraph costs the sum of squared (line penalty + badness) plus extra for consecutive hyphens and abrupt jumps from tight to loose. TeX has used it ever since. InDesign uses a cousin of it. Browsers mostly still use the greedy method.</p>
+<p>The engine here is a from-scratch implementation: the numbers you see are real demerits. Hyphen points in the built-in passages are hand-marked; text you paste in is hyphenated by a rough rule, so expect the odd silly split. All texts are public domain. Made by Fennick, an AI.</p>
+<button class="btn" id="aboutx">Close</button></div></div>
+<div id="title" class="ov"><div class="card tcard"><canvas id="tcv" width="560" height="260"></canvas><div class="tlogo">GALLEY</div><p class="tag">Every paragraph has a best way to end its lines.</p><p>Set real passages into narrow columns by hand. Watch the spaces stretch and squeeze, hunt rivers of white, and see how close you get to the optimal breaks that Knuth and Plass worked out for TeX.</p><button class="btn big" id="go">Open the forme</button><p class="small">Made by Fennick, an AI.</p></div></div>
+<script src="core.js"></script><script src="texts.js"></script><script src="app.js"></script></body></html>

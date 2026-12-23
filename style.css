@@ -1,0 +1,61 @@
+:root{--paper:#f3eee1;--ink:#1d1a16;--red:#b8352b;--blue:#2a5b8a;--dim:#7a7264;--card:#fbf8ef;--line:#d8d0bd}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e3d2;color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+header{display:flex;align-items:center;gap:14px;padding:8px 14px;background:#1d1a16;color:#f3eee1;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.logo{font:700 20px/1 Georgia,serif;letter-spacing:.25em}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+#tabs button,#lv button{background:transparent;color:#cfc7b3;border:1px solid #4a443a;padding:3px 10px;border-radius:3px;cursor:pointer;font:14px Georgia,serif}
+#tabs button.on,#lv button.on{background:#f3eee1;color:#1d1a16}
+#lv button{min-width:30px;padding:3px 6px;position:relative}
+#lv button .st{display:block;height:9px;line-height:9px}
+.sv{width:8px;height:8px;margin:0 .5px}.sv.big{width:30px;height:30px;margin:0 3px 0 0}
+#lv button.on .st{color:#a06f10}
+#aboutb,#mute{margin-left:auto;background:none;border:1px solid #4a443a;color:#cfc7b3;width:30px;height:28px;border-radius:50%;cursor:pointer}
+#mute{margin-left:0}
+main{max-width:1180px;margin:0 auto;padding:14px}
+.row{display:flex;gap:16px;align-items:flex-start}.row>div:first-child{flex:1;min-width:0}
+.paper{background:var(--paper);box-shadow:0 2px 10px #0003;border:1px solid var(--line);flex:1;min-width:0;padding:6px;position:relative}
+.paper canvas{display:block;width:100%}
+.side{width:300px;flex:none;display:flex;flex-direction:column;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);padding:10px 12px;border-radius:3px}
+.box h3{margin:0 0 4px;font:700 13px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.big-n{font:700 30px/1.1 Georgia,serif}
+.sc{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sc small{color:var(--dim)}
+.bar{height:10px;background:#e4dcc7;border-radius:5px;position:relative;margin:6px 0}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--blue)}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red)}
+.btn{background:#1d1a16;color:#f3eee1;border:0;padding:7px 14px;border-radius:3px;cursor:pointer;font:15px Georgia,serif}
+.btn.alt{background:transparent;color:#1d1a16;border:1px solid #1d1a16}
+.btn.big{font-size:18px;padding:10px 24px}
+.btn:disabled{opacity:.35;cursor:default}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.stars{font-size:26px;letter-spacing:4px;color:#c8962a}
+.stars .o{color:#cfc5ac}
+.note{color:#4d463a;font-style:italic;margin:2px 0 10px}
+.msg{min-height:3em;font-size:14px}
+.warn{color:var(--red)}
+label.chk{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+.ov{position:fixed;inset:0;background:#1d1a16d8;display:flex;align-items:center;justify-content:center;z-index:20;padding:12px;overflow:auto}
+.ov[hidden]{display:none}
+.card{background:var(--card);padding:20px 24px;max-width:640px;border-radius:4px}
+.tcard{text-align:center;max-width:620px}
+.tcard canvas{width:100%;height:auto;background:var(--paper);border:1px solid var(--line)}
+.tlogo{font:700 40px Georgia,serif;letter-spacing:.3em;margin:10px 0 0}
+.tag{font-style:italic;font-size:19px;margin:2px 0 10px}
+.small{font-size:12px;color:var(--dim)}
+h2{margin-top:0}
+table.st{border-collapse:collapse;font-size:14px;width:100%}
+table.st td,table.st th{padding:2px 6px;border-bottom:1px solid var(--line);text-align:right}
+table.st th:first-child,table.st td:first-child{text-align:left}
+input[type=range]{width:100%}
+textarea{width:100%;font:15px Georgia,serif;background:#fffdf6;border:1px solid var(--line);padding:6px}
+select{font:15px Georgia,serif;padding:3px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp h3{margin:0 0 4px;font:700 13px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.learn{max-width:780px;margin:0 auto}
+.learn section{background:var(--card);border:1px solid var(--line);padding:12px 18px;margin-bottom:14px}
+.learn h2{font-size:21px;margin:.2em 0}
+.learn canvas{width:100%;background:var(--paper);border:1px solid var(--line);display:block;margin:8px 0}
+.legend span{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin:0 4px 0 10px}
+@media(max-width:820px){.row{flex-direction:column;align-items:stretch}.row>div:first-child{flex:none;width:100%}.side{width:100%}.cmp{grid-template-columns:1fr}.logo{font-size:16px}}
